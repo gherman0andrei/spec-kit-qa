@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://staging.example.com",
+  "apiUrl": "https://api-staging.example.com",
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "assertion": 10000
+  }
+}
+

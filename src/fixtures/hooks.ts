@@ -1,0 +1,82 @@
+import { BeforeAll, Before, After, AfterAll, setWorldConstructor, ITestCaseHookParameter } from '@cucumber/cucumber';
+import { CustomWorld } from './world';
+import { initializeBrowser, createBrowserContext, createPage, closeBrowser } from './browserContext';
+import { Logger } from '../utils/logger';
+
+// Set custom World as the default
+setWorldConstructor(CustomWorld);
+
+/**
+ * BeforeAll: Initialize browser once before all scenarios
+ */
+BeforeAll(async function () {
+  Logger.info('Initializing browser for test suite');
+  await initializeBrowser();
+});
+
+/**
+ * Before: Create isolated browser context and page for each scenario
+ */
+Before(async function (this: CustomWorld, { pickle }: ITestCaseHookParameter) {
+  Logger.info(`Starting scenario: ${pickle?.name || 'Unknown'}`);
+
+  const browser = await initializeBrowser();
+  this.context = await createBrowserContext(browser);
+  this.page = await createPage(this.context);
+
+  Logger.debug('Browser context and page created');
+});
+
+/**
+ * After: Capture artifacts on failure and cleanup
+ */
+After(async function (this: CustomWorld, { result, pickle }: ITestCaseHookParameter) {
+  const scenarioName = pickle?.name || 'Unknown';
+
+  if (result?.status === 'FAILED') {
+    Logger.error(`Scenario failed: ${scenarioName}`);
+
+    // Capture screenshot on failure
+    if (this.page && this.config.screenshotOnFailure) {
+      const timestamp = new Date().toISOString().replace(/:/g, '-');
+      const screenshotPath = `screenshots/failed-${timestamp}.png`;
+      await this.page.screenshot({ path: screenshotPath, fullPage: true });
+      Logger.info(`Screenshot saved: ${screenshotPath}`);
+    }
+
+    // Capture trace on failure
+    if (this.context && this.config.traceOnFailure) {
+      const timestamp = new Date().toISOString().replace(/:/g, '-');
+      const tracePath = `test-results/trace-${timestamp}.zip`;
+      await this.context.tracing.stop({ path: tracePath });
+      Logger.info(`Trace saved: ${tracePath}`);
+    }
+  } else {
+    Logger.info(`Scenario passed: ${scenarioName}`);
+  }
+
+  // Cleanup
+  if (this.page) {
+    await this.page.close();
+  }
+
+  if (this.context) {
+    await this.context.close();
+  }
+
+  this.clearPageObjects();
+});
+
+/**
+ * AfterAll: Close browser and cleanup
+ */
+AfterAll(async function () {
+  Logger.info('Test suite completed, closing browser');
+  await closeBrowser();
+
+  const logs = Logger.getLogs();
+  const errorCount = logs.filter(log => log.level === 'error').length;
+  const warnCount = logs.filter(log => log.level === 'warn').length;
+
+  Logger.info(`Test execution summary - Errors: ${errorCount}, Warnings: ${warnCount}`);
+});

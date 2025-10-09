@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://example.com",
+  "apiUrl": "https://api.example.com",
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "assertion": 10000
+  }
+}
+

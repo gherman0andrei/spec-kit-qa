@@ -13,25 +13,35 @@
 
 <!--
   ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  for the project. For Playwright automation testing projects, use the structure below.
+  For other project types, adapt accordingly.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., TypeScript 5.0+, Python 3.11, Swift 5.9 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., Playwright 1.40+, @cucumber/cucumber 10.0+, @faker-js/faker or NEEDS CLARIFICATION]  
+**Test Framework**: [e.g., Cucumber BDD with Playwright, Playwright Test, pytest or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Web (Chrome/Firefox/Safari), Mobile Web, API or NEEDS CLARIFICATION]
+**Browsers/Devices**: [e.g., Chromium primary, Firefox/WebKit for critical paths, mobile emulation or NEEDS CLARIFICATION]
 **Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Performance Goals**: [e.g., <10min full suite, <2min per scenario, <30s per page action or NEEDS CLARIFICATION]  
+**Constraints**: [e.g., parallel execution required, CI/CD integration, cross-browser support or NEEDS CLARIFICATION]  
+**Scale/Scope**: [e.g., 50 scenarios, 20 page objects, 5 test environments or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**For Playwright/Cucumber automation projects, verify:**
+
+- [ ] **BDD-First**: Feature files (.feature) created before step definitions
+- [ ] **Type Safety**: TypeScript strict mode enabled, no `any` types used
+- [ ] **Page Object Model**: All UI interactions encapsulated in Page Objects
+- [ ] **Test Maintainability**: Step definitions ≤15 lines, no hard-coded waits
+- [ ] **Parallel Execution**: Tests isolated, no shared state between scenarios
+- [ ] **Observability**: Screenshots/videos on failure, tracing enabled for complex flows
+- [ ] **Versioning**: Semantic versioning applied, breaking changes documented
+
+[Additional gates determined based on constitution file for non-automation projects]
 
 ## Project Structure
 
@@ -89,6 +99,32 @@ api/
 
 ios/ or android/
 └── [platform-specific structure: feature modules, UI flows, platform tests]
+
+# [REMOVE IF UNUSED] Option 4: Playwright Automation Testing Project
+features/                 # Cucumber .feature files (Gherkin scenarios)
+├── [feature-area]/
+│   └── [###-feature-name].feature
+
+src/
+├── pages/               # Page Object Model classes
+│   └── [PageName]Page.ts
+├── steps/              # Cucumber step definitions
+│   └── [feature-area].steps.ts
+├── fixtures/           # Test data and setup
+│   ├── testData.ts
+│   └── hooks.ts
+├── utils/              # Helpers and utilities
+│   ├── assertions.ts
+│   └── helpers.ts
+└── types/              # TypeScript type definitions
+    └── index.ts
+
+tests/                   # Optional: unit tests for helpers/utils
+└── unit/
+
+playwright.config.ts     # Playwright configuration
+cucumber.config.ts       # Cucumber configuration
+tsconfig.json           # TypeScript strict mode config
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
