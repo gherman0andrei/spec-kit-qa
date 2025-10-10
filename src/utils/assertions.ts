@@ -50,47 +50,4 @@ export async function assertElementCount(
   const count = await page.locator(selector).count();
   expect(count, message || `Element count mismatch for ${selector}`).toBe(expectedCount);
 }
-import * as dotenv from 'dotenv';
-import { EnvironmentConfig } from '../types';
-
-dotenv.config();
-
-/**
- * Load environment-specific configuration
- */
-export function loadEnvironmentConfig(): EnvironmentConfig {
-  const env = process.env.ENV || 'dev';
-  const envConfigPath = `./src/config/environments/${env}.json`;
-
-  let envSpecificConfig = {};
-  try {
-    envSpecificConfig = require(`../config/environments/${env}.json`);
-  } catch (error) {
-    console.warn(`No environment config found for ${env}, using defaults`);
-  }
-
-  return {
-    name: env,
-    baseUrl: process.env.BASE_URL || envSpecificConfig.baseUrl || 'http://localhost:3000',
-    apiUrl: process.env.API_URL || envSpecificConfig.apiUrl,
-    browser: {
-      defaultBrowser: (process.env.BROWSER as 'chromium' | 'firefox' | 'webkit') || 'chromium',
-      headless: process.env.HEADLESS !== 'false',
-      viewport: { width: 1920, height: 1080 },
-      slowMo: parseInt(process.env.SLOW_MO || '0'),
-    },
-    timeouts: {
-      default: parseInt(process.env.DEFAULT_TIMEOUT || '30000'),
-      navigation: parseInt(process.env.NAVIGATION_TIMEOUT || '60000'),
-      assertion: parseInt(process.env.ASSERTION_TIMEOUT || '10000'),
-    },
-  };
-}
-
-/**
- * Get configuration value with fallback
- */
-export function getConfig(key: string, defaultValue?: string): string {
-  return process.env[key] || defaultValue || '';
-}
 

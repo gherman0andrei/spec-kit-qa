@@ -2,21 +2,22 @@
  * Environment-specific configuration
  */
 export interface EnvironmentConfig {
-  environment: string;
+  name: string;
   baseUrl: string;
   apiUrl?: string;
-  timeout: number;
-  retryAttempts: number;
-  screenshotOnFailure: boolean;
-  videoOnFailure: boolean;
-  traceOnFailure: boolean;
+  browser: BrowserConfig;
+  timeouts: TimeoutConfig;
+  retryAttempts?: number;
+  screenshotOnFailure?: boolean;
+  videoOnFailure?: boolean;
+  traceOnFailure?: boolean;
 }
 
 /**
  * Browser-specific configuration
  */
 export interface BrowserConfig {
-  browserName: string;
+  defaultBrowser: 'chromium' | 'firefox' | 'webkit';
   headless: boolean;
   viewport: {
     width: number;

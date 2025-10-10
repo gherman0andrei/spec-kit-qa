@@ -90,6 +90,16 @@ Then('I should see the page title {string}', async function (this: CustomWorld, 
 });
 
 /**
+ * Assert text is visible on page (simple version)
+ * Example: Then I should see "Welcome back"
+ */
+Then('I should see {string}', async function (this: CustomWorld, text: string) {
+  Logger.info(`Verifying text is visible: ${text}`);
+  const element = this.page?.locator(`text=${text}`);
+  await expect(element!).toBeVisible();
+});
+
+/**
  * Assert text is visible on page
  * Example: Then I should see "Welcome back" on the page
  */

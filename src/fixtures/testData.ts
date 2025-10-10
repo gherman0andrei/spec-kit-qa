@@ -8,16 +8,16 @@ dotenv.config();
  */
 export const userMappings = {
   valid_user: {
-    username: process.env.VALID_USER_USERNAME || 'testuser@example.com',
-    password: process.env.VALID_USER_PASSWORD || 'TestPass123!',
+    username: process.env.VALID_USER_USERNAME || 'standard_user',
+    password: process.env.VALID_USER_PASSWORD || 'secret_sauce',
   },
   admin_user: {
-    username: process.env.ADMIN_USER_USERNAME || 'admin@example.com',
-    password: process.env.ADMIN_USER_PASSWORD || 'AdminPass123!',
+    username: process.env.ADMIN_USER_USERNAME || 'standard_user',
+    password: process.env.ADMIN_USER_PASSWORD || 'secret_sauce',
   },
   locked_user: {
-    username: process.env.LOCKED_USER_USERNAME || 'locked@example.com',
-    password: process.env.LOCKED_USER_PASSWORD || 'LockedPass123!',
+    username: process.env.LOCKED_USER_USERNAME || 'locked_out_user',
+    password: process.env.LOCKED_USER_PASSWORD || 'secret_sauce',
   },
 };
 
@@ -32,14 +32,14 @@ export const pageMappings = {
     loadIndicator: '[data-testid="home-page"]',
   },
   login: {
-    path: '/login',
-    title: 'Login',
-    loadIndicator: '[data-testid="username-input"]',
+    path: '/',
+    title: 'Swag Labs',
+    loadIndicator: '[data-test="username"]',
   },
   dashboard: {
-    path: '/dashboard',
-    title: 'Dashboard',
-    loadIndicator: '[data-testid="dashboard-content"]',
+    path: '/inventory.html',
+    title: 'Swag Labs',
+    loadIndicator: '[data-test="inventory-container"]',
   },
 };
 
@@ -72,7 +72,7 @@ export const messageMappings = {
     type: 'error',
   },
   error_account_locked: {
-    text: 'Your account has been locked',
+    text: 'Epic sadface: Sorry, this user has been locked out',
     type: 'error',
   },
 };

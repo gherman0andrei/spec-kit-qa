@@ -1,0 +1,24 @@
+{
+  "name": "dev",
+  "baseUrl": "https://www.saucedemo.com",
+  "apiUrl": "https://www.saucedemo.com/api",
+  "browser": {
+    "defaultBrowser": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "slowMo": 0
+  },
+  "timeouts": {
+    "default": 30000,
+    "navigation": 60000,
+    "action": 30000,
+    "assertion": 5000
+  },
+  "retryAttempts": 2,
+  "screenshotOnFailure": true,
+  "videoOnFailure": true,
+  "traceOnFailure": true
+}

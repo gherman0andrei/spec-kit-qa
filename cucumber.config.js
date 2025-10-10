@@ -8,8 +8,7 @@ module.exports = {
     format: [
       'progress-bar',
       'html:reports/cucumber-report.html',
-      'json:reports/cucumber-report.json',
-      '@cucumber/pretty-formatter'
+      'json:reports/cucumber-report.json'
     ],
     formatOptions: {
       snippetInterface: 'async-await'
@@ -18,7 +17,6 @@ module.exports = {
       appUrl: process.env.BASE_URL || 'http://localhost:3000'
     },
     parallel: parseInt(process.env.PARALLEL || '2'),
-    retry: parseInt(process.env.RETRY || '1'),
-    publishQuiet: true
+    retry: parseInt(process.env.RETRY || '1')
   }
 };

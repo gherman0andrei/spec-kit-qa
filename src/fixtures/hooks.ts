@@ -45,11 +45,15 @@ After(async function (this: CustomWorld, { result, pickle }: ITestCaseHookParame
     }
 
     // Capture trace on failure
-    if (this.context && this.config.traceOnFailure) {
-      const timestamp = new Date().toISOString().replace(/:/g, '-');
-      const tracePath = `test-results/trace-${timestamp}.zip`;
-      await this.context.tracing.stop({ path: tracePath });
-      Logger.info(`Trace saved: ${tracePath}`);
+    if (this.context && this.config.traceOnFailure && process.env.ENABLE_TRACE === 'true') {
+      try {
+        const timestamp = new Date().toISOString().replace(/:/g, '-');
+        const tracePath = `test-results/trace-${timestamp}.zip`;
+        await this.context.tracing.stop({ path: tracePath });
+        Logger.info(`Trace saved: ${tracePath}`);
+      } catch (error) {
+        Logger.debug('Tracing was not started, skipping trace capture');
+      }
     }
   } else {
     Logger.info(`Scenario passed: ${scenarioName}`);

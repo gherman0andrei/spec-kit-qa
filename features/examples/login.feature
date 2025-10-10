@@ -20,13 +20,13 @@ Feature: User Login
     # This makes tests reusable - same step works with any user type
     When I login as "valid_user"
     Then I should be logged in
-    And the current URL should contain "/dashboard"
+    And the current URL should contain "/inventory.html"
 
   Scenario: Login with admin credentials
     # Different placeholder, same step definition - demonstrates reusability
     When I login as "admin_user"
     Then I should be logged in
-    And the current URL should contain "/dashboard"
+    And the current URL should contain "/inventory.html"
 
   Scenario: Failed login with locked account
     # Error scenarios are tested the same way as success scenarios
@@ -45,7 +45,7 @@ Feature: User Login
     # <user_type> and <expected_result> are placeholders replaced by each row
     Examples:
       | user_type   | expected_result     |
-      | valid_user  | Login successful    |
-      | admin_user  | Login successful    |
-      | locked_user | Account locked      |
+      | valid_user  | Products            |
+      | admin_user  | Products            |
+      | locked_user | locked out          |
 

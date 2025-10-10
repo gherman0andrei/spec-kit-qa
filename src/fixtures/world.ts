@@ -27,7 +27,7 @@ export class CustomWorld extends World {
     this.config = loadEnvironmentConfig();
 
     Logger.info('CustomWorld initialized', {
-      environment: this.config.environment,
+      environment: this.config.name,
       baseUrl: this.config.baseUrl,
     });
   }

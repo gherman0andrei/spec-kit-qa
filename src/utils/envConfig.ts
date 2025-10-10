@@ -92,7 +92,7 @@ function loadConfigFile(filePath: string, env: string): EnvironmentConfig {
 
     Logger.debug(`Successfully loaded configuration for ${env}`, {
       baseUrl: config.baseUrl,
-      environment: config.environment,
+      environment: config.name,
     });
 
     return config;

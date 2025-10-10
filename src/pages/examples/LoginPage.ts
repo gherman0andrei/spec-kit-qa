@@ -32,11 +32,11 @@ export class LoginPage extends BasePage {
    * - Centralized here so changes are easy to maintain
    */
   private readonly locators = {
-    usernameInput: '[data-testid="login-username"]',
-    passwordInput: '[data-testid="login-password"]',
-    submitButton: '[data-testid="login-submit"]',
-    errorMessage: '[data-testid="login-error"]',
-    successMessage: '[data-testid="login-success"]',
+    usernameInput: '[data-test="username"]',
+    passwordInput: '[data-test="password"]',
+    submitButton: '[data-test="login-button"]',
+    errorMessage: '[data-test="error"]',
+    successMessage: '[data-test="inventory-container"]',
   } as const;
 
   /**
@@ -44,7 +44,7 @@ export class LoginPage extends BasePage {
    * @param page - Playwright Page instance for browser interactions
    */
   constructor(page: Page) {
-    super(page, '/login');
+    super(page, '/');
   }
 
   /**

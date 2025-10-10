@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(npm run:*)",
+      "Bash(cat:*)",
+      "Bash(npx cucumber-js:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
