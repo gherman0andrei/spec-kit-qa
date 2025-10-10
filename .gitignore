@@ -6,6 +6,9 @@ yarn.lock
 .env
 .env.local
 
+# Playwright browsers (local installation)
+browsers/
+
 # Test outputs
 test-results/
 screenshots/
