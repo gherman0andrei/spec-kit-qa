@@ -253,3 +253,23 @@ Then('the {string} button should be visible', async function (this: CustomWorld,
   const isVisible = await loginPage.isLoginButtonVisible();
   expect(isVisible, `${buttonName} button should be visible`).toBe(true);
 });
+
+/**
+ * Step: Logout from the application
+ *
+ * @example
+ * When I logout
+ */
+When('I logout', async function (this: CustomWorld) {
+  // Click the hamburger menu to open the sidebar
+  await this.page?.click('[id="react-burger-menu-btn"]');
+
+  // Wait for the menu to appear
+  await this.page?.waitForSelector('[id="logout_sidebar_link"]', { state: 'visible' });
+
+  // Click the logout link
+  await this.page?.click('[id="logout_sidebar_link"]');
+
+  // Wait for navigation back to login page
+  await this.page?.waitForLoadState('networkidle');
+});
