@@ -40,10 +40,17 @@ Given('I navigate to {string}', async function (this: CustomWorld, pageName: str
  * Example: When I click the "submit" button
  */
 When('I click the {string} button', async function (this: CustomWorld, elementName: string) {
-  const elementData = this.resolveData<{ selector: string }>(elementName, 'elements');
-
-  Logger.info(`Clicking ${elementName} button`, { selector: elementData.selector });
-  await this.page?.click(elementData.selector);
+  // Try to resolve from element mapping first
+  try {
+    const elementData = this.resolveData<{ selector: string }>(elementName, 'elements');
+    Logger.info(`Clicking ${elementName} button`, { selector: elementData.selector });
+    await this.page?.click(elementData.selector);
+  } catch {
+    // Fallback to common selector patterns if not in element mapping
+    const selector = `[data-test="${elementName}-button"], [data-test="${elementName}"], [data-testid="${elementName}-button"], button:has-text("${elementName}")`;
+    Logger.info(`Clicking ${elementName} button`, { selector });
+    await this.page?.click(selector);
+  }
 });
 
 /**
@@ -61,7 +68,8 @@ When('I enter {string} in the {string} field', async function (this: CustomWorld
     actualValue = value;
   }
 
-  const selector = `[data-testid="${fieldName}-input"], [name="${fieldName}"], #${fieldName}`;
+  // Try multiple selector patterns to support different frameworks
+  const selector = `[data-test="${fieldName}"], [data-testid="${fieldName}-input"], [name="${fieldName}"], #${fieldName}`;
 
   Logger.info(`Entering value in ${fieldName} field`);
   await this.page?.fill(selector, actualValue);

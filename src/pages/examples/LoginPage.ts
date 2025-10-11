@@ -37,6 +37,7 @@ export class LoginPage extends BasePage {
     submitButton: '[data-test="login-button"]',
     errorMessage: '[data-test="error"]',
     successMessage: '[data-test="inventory-container"]',
+    errorDismissButton: '[data-test="error-button"]',
   } as const;
 
   /**
@@ -125,5 +126,50 @@ export class LoginPage extends BasePage {
     } catch {
       return false;
     }
+  }
+
+  /**
+   * Check if a specific field is masked (type="password")
+   * @param fieldName - The name of the field to check (e.g., "password", "username")
+   * @returns true if field has type="password", false otherwise
+   */
+  async isFieldMasked(fieldName: string): Promise<boolean> {
+    let selector: string;
+
+    if (fieldName.toLowerCase() === 'password') {
+      selector = this.locators.passwordInput;
+    } else if (fieldName.toLowerCase() === 'username') {
+      selector = this.locators.usernameInput;
+    } else {
+      throw new Error(`Unknown field: ${fieldName}`);
+    }
+
+    const field = this.page.locator(selector);
+    const inputType = await field.getAttribute('type');
+    return inputType === 'password';
+  }
+
+  /**
+   * Click the error dismiss button (X button on error message)
+   */
+  async clickErrorDismissButton(): Promise<void> {
+    await this.clickElement(this.locators.errorDismissButton, 'error dismiss button');
+  }
+
+  /**
+   * Check if login button is enabled
+   * @returns true if login button is enabled, false otherwise
+   */
+  async isLoginButtonEnabled(): Promise<boolean> {
+    const button = this.page.locator(this.locators.submitButton);
+    return await button.isEnabled();
+  }
+
+  /**
+   * Check if login button is visible
+   * @returns true if login button is visible, false otherwise
+   */
+  async isLoginButtonVisible(): Promise<boolean> {
+    return await this.isElementVisible(this.locators.submitButton);
   }
 }
