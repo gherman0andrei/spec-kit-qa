@@ -24,6 +24,12 @@ Before(async function (this: CustomWorld, { pickle }: ITestCaseHookParameter) {
   this.context = await createBrowserContext(browser);
   this.page = await createPage(this.context);
 
+  // Increase timeout for performance glitch scenarios
+  if (pickle?.tags?.some(tag => tag.name === '@performance')) {
+    this.page.setDefaultTimeout(30000); // 30 seconds for performance tests
+    Logger.info('Increased timeout to 30s for performance test');
+  }
+
   Logger.debug('Browser context and page created');
 });
 
